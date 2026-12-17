@@ -1,0 +1,35 @@
+[project]
+name = "ai-video-assistant-using-rag"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "jayant13042004", email = "jayantvjagtap2004@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "audioop-lts>=0.3.1",
+    "chromadb>=1.5.9",
+    "ffmpeg>=1.4",
+    "googletrans>=4.0.2",
+    "langchain>=1.7.0",
+    "langchain-community>=0.4.2",
+    "langchain-core>=1.9.5",
+    "langchain-google-genai>=4.6.0",
+    "langchain-groq>=1.2.1",
+    "langchain-huggingface>=1.3.0",
+    "openai-whisper>=20250625",
+    "pydub>=0.25.1",
+    "python-dotenv>=1.2.4",
+    "requests>=2.34.2",
+    "sentence-transformers>=6.3.0",
+    "streamlit>=1.68.0",
+    "yt-dlp>=2026.12.12",
+]
+
+[project.scripts]
+ai-video-assistant-using-rag = "ai_video_assistant_using_rag:main"
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
