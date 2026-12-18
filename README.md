@@ -132,6 +132,10 @@ The application may require API keys from:
 - [Google AI Studio](https://aistudio.google.com/)
 - [Sarvam AI](https://dashboard.sarvam.ai/)
 
+# Deployed Project Link (Stereamlit)
+
+{Live Link](https://ai-video-and-audio-assistant-using-rag-8hzt4nqd74mv6wvy4df2pm.streamlit.app/)
+
 ## 📌 Future Improvements
 
 - Persistent cloud-based vector storage.
