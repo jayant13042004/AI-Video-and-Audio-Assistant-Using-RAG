@@ -6,6 +6,11 @@ dist/
 wheels/
 *.egg-info
 
+# some others
+*.pyc
+vector_db/
+downloads/
+
 # Virtual environments
 .venv
 
