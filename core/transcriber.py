@@ -1,4 +1,3 @@
-
 import whisper
 import os
 import requests
@@ -8,7 +7,7 @@ from pydub import AudioSegment
 # We use 25-second pieces with a 5-second safety margin.
 SARVAM_PIECE_SECONDS = 25
 
-WHISPER_MODEL = os.getenv("WHISPER_MODEL", "small")
+WHISPER_MODEL = os.getenv("WHISPER_MODEL", "tiny")
 
 SARVAM_API_KEY = os.getenv("SARVAM_API_KEY")
 SARVAM_STT_URL = "https://api.sarvam.ai/speech-to-text"
@@ -29,7 +28,19 @@ def load_model():
 
 def transcribe_chunk_whisper(chunk_path: str) -> str:
     model = load_model()
-    result = model.transcribe(chunk_path, task="transcribe")
+
+    print(f"Starting Whisper transcription: {chunk_path}")
+
+    result = model.transcribe(
+        chunk_path,
+        task="transcribe",
+        fp16=False,
+        beam_size=1,
+        best_of=1
+    )
+
+    print("Whisper transcription finished.")
+
     return result["text"]
 
 

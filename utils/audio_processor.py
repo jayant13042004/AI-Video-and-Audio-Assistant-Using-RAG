@@ -90,6 +90,3 @@ def process_input(source: str) -> list:
         print(f"Error processing audio: {e}")
 
     return []
-
-link = input("Enter your yt link: ")
-chunks = process_input(link)

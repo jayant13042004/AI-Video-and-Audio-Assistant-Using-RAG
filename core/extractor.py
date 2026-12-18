@@ -1,24 +1,25 @@
-
 from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_groq import ChatGroq
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnablePassthrough, RunnableLambda
+from dotenv import load_dotenv
 import os
+
+load_dotenv()
 
 
 def get_llm():
     try:
-        if not os.getenv("GEMINI_API_KEY"):
-            raise ValueError("GEMINI_API_KEY is missing from environment variables.")
+        if not os.getenv("GROQ_API_KEY"):
+            raise ValueError("GROQ_API_KEY is missing from environment variables.")
 
-        return ChatGoogleGenerativeAI(
-            model="gemini-3.5-flash-lite",
-            GEMINI_api_key=os.getenv("GEMINI_API_KEY"),
-            temperature=0.2
+        return ChatGroq(
+            model="openai/gpt-oss-120b",
         )
 
     except Exception as e:
-        raise RuntimeError(f"Failed to initialize Gemini: {e}") from e
+        raise RuntimeError(f"Failed to initialize GROQ: {e}") from e
 
 
 def build_chain(system_prompt: str):
